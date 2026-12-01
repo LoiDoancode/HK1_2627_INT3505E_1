@@ -1,6 +1,5 @@
 # Buổi 10 / Session 12 — Service Operation: Change Strategy, Security & Monitoring
 
-Thư mục này chứa lời giải hoàn chỉnh cho 3 bài tập thực hành trong slide Buổi 10.
 
 ---
 
@@ -15,6 +14,19 @@ Thư mục này chứa lời giải hoàn chỉnh cho 3 bài tập thực hành 
   ```powershell
   cd api_session_12\bai1
   ..\..\.venv\Scripts\python.exe -m pytest -v
+  ```
+
+- **Chạy server & kiểm tra endpoint bằng `curl.exe`:**
+  ```powershell
+  cd api_session_12\bai1
+  ..\..\.venv\Scripts\python.exe app.py
+  ```
+  Mở terminal khác để gọi thử các endpoint:
+  ```powershell
+  curl.exe -i http://127.0.0.1:8000/healthz
+  curl.exe -i http://127.0.0.1:8000/readyz
+  curl.exe -i http://127.0.0.1:8000/api/v1/items
+  curl.exe -i -X POST -H "Content-Type: application/json" -d '{\"name\":\"item1\"}' http://127.0.0.1:8000/api/v1/items
   ```
 
 ---
@@ -49,6 +61,11 @@ Thư mục này chứa lời giải hoàn chỉnh cho 3 bài tập thực hành 
   - `bai3/grafana/provisioning/datasources/datasource.yml`
   - `bai3/grafana/provisioning/dashboards/dashboard.yml`
   - `bai3/grafana/dashboards/flask_red_dashboard.json`
+- **Chạy test:**
+  ```powershell
+  cd api_session_12\bai3
+  ..\..\.venv\Scripts\python.exe -m pytest -v
+  ```
 - **Khởi chạy stack thật (yêu cầu Docker Desktop đang chạy) & xuất PNG dashboard:**
   ```powershell
   cd api_session_12\bai3
@@ -57,3 +74,7 @@ Thư mục này chứa lời giải hoàn chỉnh cho 3 bài tập thực hành 
   - Flask `/metrics`: `http://localhost:8000/metrics`
   - Prometheus UI & Alerts: `http://localhost:9090`
   - Grafana (`admin`/`admin`): `http://localhost:3000` → mở dashboard **Flask API - RED Dashboard** → **Share → Export → Save as PNG** (hoặc chụp màn hình dashboard).
+- **Tạo traffic mẫu để hiển thị dữ liệu trên Grafana RED Dashboard:**
+  ```powershell
+  1..20 | ForEach-Object { curl.exe -s http://localhost:8000/api/orders | Out-Null }
+  ```
