@@ -1,0 +1,8 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/api_session_12/bai1",
+    "${workspaceFolder}/api_session_12/bai2",
+    "${workspaceFolder}/api_session_12/bai3"
+  ]
+}

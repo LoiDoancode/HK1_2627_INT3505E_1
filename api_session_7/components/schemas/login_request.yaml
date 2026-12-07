@@ -6,12 +6,12 @@ properties:
   email:
     type: string
     format: email
-    example: "alice@socialnetwork.vn"
+    example: "[EMAIL_ADDRESS]"
     description: Địa chỉ email tài khoản đã đăng ký
   password:
     type: string
     format: password
     minLength: 8
     maxLength: 128
-    example: "StrongP@ssw0rd!2026"
-    description: Mật khẩu tài khoản (tối thiểu 8 ký tự)
+    example: "DoanDuyLoi@123"
+    description: Mật khẩu tài khoản (tối thiểu 8 ký tự bao gồm số, chữ cái, ký tự đặc biệt)

@@ -2,24 +2,9 @@
 
 Thư mục này chứa bài làm hoàn chỉnh cho các bài Lab (Lab 1 – Lab 4) trong [`lab08-starter/`](./lab08-starter).
 
-## 1. Yêu cầu môi trường & Cài đặt
+## 1. Khởi chạy Books API Server (dùng cho Lab 3 & Lab 4)
 
-- **Python**: 3.11+
-- **Node.js**: 18+ (để chạy Spectral và Newman CLI)
-
-Di chuyển vào thư mục project và cài đặt thư viện:
-
-```powershell
-cd lab08-starter
-python -m pip install -r requirements.txt
-npm install -g @stoplight/spectral-cli newman
-```
-
----
-
-## 2. Khởi chạy Books API Server (dùng cho Lab 3 & Lab 4)
-
-Trong **Terminal 1**, tạo thư mục `instance` (nếu chưa có) để SQLite lưu database `instance/books.db`, sau đó chạy Flask server tại `http://127.0.0.1:5000`:
+Trong Terminal 1, tạo thư mục `instance`  để SQLite lưu database `instance/books.db`, sau đó chạy Flask server tại `http://127.0.0.1:5000`:
 
 ```powershell
 cd lab08-starter
@@ -27,11 +12,7 @@ New-Item -ItemType Directory -Force -Path instance | Out-Null
 python -m app --port 5000
 ```
 
-> Trên Linux/macOS: `mkdir -p instance && python -m app --port 5000`
-
----
-
-## 3. Cách chạy từng Lab và kết quả thực tế
+## 2. Cách chạy từng Lab và kết quả thực tế
 
 ### Lab 1 — Test Books API với `pytest` & `jsonschema`
 
@@ -43,8 +24,6 @@ python -m app --port 5000
   ```
 - **Kết quả thực tế:**
   - `7 passed in 1.75s` (gồm 2 smoke tests + 4 test bắt buộc + 1 bonus test `test_response_extra_field_blocked` dùng `jsonschema`, không in stack trace, thời gian < 2 giây).
-
----
 
 ### Lab 2 — Lint OpenAPI Spec với Spectral
 
@@ -61,8 +40,6 @@ python -m app --port 5000
   ```
 - **Kết quả thực tế:**
   - Không còn lỗi nào (`0 problems`, xem ảnh minh họa trong `lab08-starter/img/run_spectral.png`).
-
----
 
 ### Lab 3 — Automated API Test Suite với Postman & Newman
 
@@ -83,10 +60,8 @@ python -m app --port 5000
     --reporter-junit-export reports/junit.xml
   ```
 - **Kết quả thực tế:**
-  - `7/7` requests pass, `14/14` assertions pass, `0` failed, tổng thời gian chạy **657 ms** (`< 10s`).
+  - `7/7` requests pass, `14/14` assertions pass, `0` failed, tổng thời gian chạy 657 ms (`< 10s`).
   - File báo cáo JUnit được xuất tại `lab08-starter/reports/junit.xml`.
-
----
 
 ### Lab 4 — Load Test Books API với Locust
 
@@ -114,4 +89,3 @@ python -m app --port 5000
   | B (Load test) | 50 | 5/s | 60s | 1396 | 27 | 0.36% | 23.54 | `reports/B.html` |
   | C (Spike test) | 200 | 50/s | 30s | 2851 | 130 | 0.35% | 96.63 | `reports/C.html` |
 
-- **Phân tích chi tiết:** Xem toàn bộ phần trả lời 4 câu hỏi (bao gồm câu bonus về connection pool) tại [`lab08-starter/performance/analysis.md`](./lab08-starter/performance/analysis.md).

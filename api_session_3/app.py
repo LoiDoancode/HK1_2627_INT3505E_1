@@ -283,3 +283,15 @@ def get_orders():
 
 if __name__ == '__main__':
     app.run(debug=True, port=5000)
+
+{
+  "message": "Validation Failed",
+  "errors": [
+    {
+      "resource": "Issue",
+      "field": "title",
+      "code": "missing_field"
+    }
+  ],
+  "documentation_url": "https://docs.github.com/rest/issues/issues#create-an-issue"
+}

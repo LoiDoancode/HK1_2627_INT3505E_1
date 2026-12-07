@@ -20,4 +20,4 @@ properties:
   expires_in:
     type: integer
     example: 600
-    description: Thời gian sống của access_token tính bằng giây (ví dụ 600s = 10 phút)
+    description: Thời gian sống của access_token tính bằng giây (VD 600s = 10 phút)

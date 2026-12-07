@@ -20,7 +20,7 @@ except ImportError:
 
 def create_app(config=None):
     """
-    Application Factory Pattern (Slide 11 & 14)
+    Application Factory Pattern
     Lợi ích:
     1. Cấu hình linh hoạt theo từng môi trường (Test, Dev, Prod).
     2. Tránh triệt để import vòng.

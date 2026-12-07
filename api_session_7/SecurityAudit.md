@@ -176,6 +176,3 @@ Báo cáo xác định **6 điểm có nguy cơ lộ lọt dữ liệu và lỗ 
 | 5 | **Timing Attacks** | `POST /auth/login` | Medium | Đề xuất giải pháp Dummy Hash Verification cân bằng thời gian |
 | 6 | **Verbose Stack Trace** | Tất cả endpoint (500) | Medium | Chuẩn hóa schema `ErrorResponse` kèm `trace_id`, ẩn chi tiết nhạy cảm |
 | 7 | **Thiếu Rate Limiting** | `/auth/login`, `/posts/{id}` | High | Đặc tả mã `429 Too Many Requests` và header `Retry-After` |
-
----
-*Báo cáo được chuẩn bị phục vụ nộp bài tập môn Kiến trúc hướng dịch vụ (SOA).*

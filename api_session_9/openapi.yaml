@@ -1,0 +1,56 @@
+openapi: 3.0.3
+info:
+  title: Bookstore API
+  version: 1.0.0
+servers:
+  - url: /api
+paths:
+  /books:
+    get:
+      summary: Lấy danh sách tất cả các cuốn sách
+      operationId: DF.get_books
+      responses:
+        "200":
+          description: Thành công
+    post:
+      summary: Thêm sách mới
+      operationId: DF.create_book
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BookInput"
+      responses:
+        "201":
+          description: Tạo thành công
+  /books/{book_id}:
+    get:
+      summary: Lấy chi tiết sách theo ID
+      operationId: DF.get_book_by_id
+      parameters:
+        - name: book_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Thành công
+        "404":
+          description: Không tìm thấy sách
+components:
+  schemas:
+    BookInput:
+      type: object
+      required:
+        - title
+        - author
+        - price
+      properties:
+        title:
+          type: string
+        author:
+          type: string
+        price:
+          type: number

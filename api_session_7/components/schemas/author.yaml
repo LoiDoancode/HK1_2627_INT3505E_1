@@ -12,11 +12,11 @@ properties:
     example: "4fa85f64-5717-4562-b3fc-2c963f66afa6"
   username:
     type: string
-    example: "alice_nguyen"
+    example: "doanduyloi"
   display_name:
     type: string
-    example: "Nguyễn Thị Alice"
+    example: "Doãn Duy Lợi"
   avatar_url:
     type: string
     format: uri
-    example: "https://cdn.socialnetwork.vn/avatars/alice.png"
+    example: "https://cdn.socialnetwork.vn/avatars/loi.png"
