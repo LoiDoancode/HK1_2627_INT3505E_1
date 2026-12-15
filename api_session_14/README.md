@@ -57,3 +57,5 @@ curl -s http://localhost:5000/api/v1/admin/metrics
 ```bash
 python -m pytest -v tests/
 ```
+
+![Pytest Results](img/pytest_results.png)
